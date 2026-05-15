@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ספארק AI — פתרונות בינה מלאכותית לעסקים בישראל</title>
+  <meta name="description" content="מובילים בפתרונות AI לעסקים בישראל. אוטומציה, CRM חכם, סוכני AI ועוד — בן גביזון, מומחה AI ואוטומציה." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #c8922a;
+      --gold-light: #e8b84b;
+      --gold-pale:  #f5d98e;
+      --gold-glow:  rgba(200, 146, 42, 0.25);
+      --dark:       #0f0f1a;
+      --dark-card:  #16162a;
+      --dark-border:#2a2a4a;
+      --white:      #ffffff;
+      --off-white:  #f7f5f0;
+      --light-gray: #f0eeea;
+      --text-dark:  #1a1a2e;
+      --red-pain:   #d93025;
+      --red-light:  rgba(217, 48, 37, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      direction: rtl;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── UTILITY ──────────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .gold { color: var(--gold-light); }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(200, 146, 42, 0.1);
+      border: 1px solid rgba(200, 146, 42, 0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── NAVIGATION ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      z-index: 100;
+      padding: 1.2rem 0;
+      background: rgba(15, 15, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200, 146, 42, 0.1);
+      transition: background 0.3s;
+    }
+
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-logo .logo-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo .logo-text span { color: var(--gold-light); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--dark) !important;
+      font-weight: 800 !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+    }
+
+    /* Radial glow behind content */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      height: 100%;
+      background: radial-gradient(ellipse at 70% 40%, rgba(200,146,42,0.13) 0%, transparent 60%),
+                  radial-gradient(ellipse at 30% 60%, rgba(100,80,200,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Grid lines */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,146,42,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,146,42,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── hero text (right column in RTL) ── */
+    .hero-text {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(200,146,42,0.1);
+      border: 1px solid rgba(200,146,42,0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '⚡';
+    }
+
+    .hero-headline {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-headline .line-gold {
+      display: block;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.8rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      font-family: 'Heebo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(200,146,42,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200,146,42,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Heebo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(200,146,42,0.08);
+    }
+
+    /* social proof row */
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .face-stack {
+      display: flex;
+      flex-direction: row-reverse; /* RTL: stack from right */
+    }
+
+    .face-stack img,
+    .face-stack .face-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--dark);
+      margin-left: -12px;
+      object-fit: cover;
+    }
+
+    .face-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #2a2a4a, #3a3a5a);
+    }
+
+    .social-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .social-text strong {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .stars-row {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    /* ── hero image (left column in RTL) ── */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 560px;
+    }
+
+    /* geometric shapes */
+    .geo-shape {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      opacity: 0.25;
+      animation: slowSpin 20s linear infinite;
+    }
+
+    .geo-shape.s1 {
+      width: 340px; height: 340px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 22s;
+    }
+
+    .geo-shape.s2 {
+      width: 240px; height: 240px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-style: dashed;
+      animation-direction: reverse;
+      animation-duration: 16s;
+      opacity: 0.18;
+    }
+
+    .geo-diamond {
+      position: absolute;
+      width: 80px; height: 80px;
+      border: 2px solid var(--gold);
+      opacity: 0.3;
+      transform: rotate(45deg);
+      top: 8%;
+      right: 5%;
+      animation: floatUp 6s ease-in-out infinite;
+    }
+
+    .geo-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      opacity: 0.6;
+    }
+
+    .geo-dot.d1 { top: 20%; left: 10%; animation: floatUp 4s 0.5s ease-in-out infinite; }
+    .geo-dot.d2 { top: 70%; left: 5%;  animation: floatUp 5s 1s ease-in-out infinite; }
+    .geo-dot.d3 { top: 15%; right: 15%; animation: floatUp 4.5s ease-in-out infinite; }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .ben-photo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 360px;
+      max-width: 100%;
+    }
+
+    .ben-photo-wrap img {
+      width: 100%;
+      display: block;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.6));
+      border-radius: 0 0 0 0; /* full body — no radius on bottom */
+    }
+
+    /* photo placeholder when image not yet present */
+    .ben-photo-placeholder {
+      width: 100%;
+      height: 480px;
+      background: linear-gradient(160deg, #1c1c32, #2a2a4a);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--dark-border);
+      color: rgba(255,255,255,0.3);
+      font-size: 1rem;
+      gap: 1rem;
+    }
+
+    .ben-photo-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+    }
+
+    /* gold accent card behind photo */
+    .photo-accent {
+      position: absolute;
+      bottom: 2rem;
+      left: -2rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      z-index: 3;
+      box-shadow: 0 8px 30px rgba(200,146,42,0.4);
+      white-space: nowrap;
+    }
+
+    .photo-accent span { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.8; }
+
+    /* ─── STATS BAR ────────────────────────────────────────────── */
+    .stats-bar {
+      background: linear-gradient(90deg, #16162a, #1e1e38, #16162a);
+      border-top: 1px solid var(--dark-border);
+      border-bottom: 1px solid var(--dark-border);
+      padding: 2rem 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.5rem 1rem;
+      border-left: 1px solid var(--dark-border);
+    }
+
+    .stat-item:last-child { border-left: none; }
+
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+    }
+
+    /* ─── PAIN POINTS ──────────────────────────────────────────── */
+    #pain {
+      background: var(--off-white);
+      color: var(--text-dark);
+      padding: 7rem 0;
+    }
+
+    #pain .section-label {
+      color: var(--red-pain);
+      background: rgba(217,48,37,0.08);
+      border-color: rgba(217,48,37,0.3);
+    }
+
+    .pain-headline {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      max-width: 700px;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pain-card {
+      background: var(--white);
+      border: 2px solid var(--red-pain);
+      border-radius: 16px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pain-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(217,48,37,0.12);
+    }
+
+    .pain-icon {
+      width: 50px; height: 50px;
+      background: var(--red-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pain-card h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 0.7rem;
+      line-height: 1.3;
+    }
+
+    .pain-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.65;
+    }
+
+    .pain-card .pain-tag {
+      position: absolute;
+      top: -1px;
+      right: 1.5rem;
+      background: var(--red-pain);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* ─── SOLUTION ─────────────────────────────────────────────── */
+    #solution {
+      background: var(--dark);
+      padding: 7rem 0;
+    }
+
+    .solution-headline {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .solution-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 3.5rem;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .solution-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .solution-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .solution-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      opacity: 0.35;
+      min-width: 3rem;
+    }
+
+    .solution-body h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 0.6rem;
+    }
+
+    .solution-body p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ─── WHO I AM ─────────────────────────────────────────────── */
+    #about {
+      background: var(--white);
+      color: var(--text-dark);
+      padding: 7rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-photo-side {
+      position: relative;
+    }
+
+    .about-photo-frame {
+      position: relative;
+      display: inline-block;
+    }
+
+    .about-photo-frame img,
+    .about-photo-fallback {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .about-photo-fallback {
+      height: 480px;
+      background: linear-gradient(160deg, #1c1c32, #2a2a4a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 5rem;
+    }
+
+    .about-badge-card {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -2rem;
+      background: var(--dark);
+      color: white;
+      padding: 1rem 1.3rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .about-badge-card .badge-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .about-badge-card strong { display: block; font-size: 1rem; font-weight: 900; color: white; }
+    .about-badge-card span  { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+
+    .about-text-side .section-label {
+      color: var(--gold);
+      background: rgba(200,146,42,0.1);
+      border-color: rgba(200,146,42,0.3);
+    }
+
+    .about-headline {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    .about-headline span { color: var(--gold); }
+
+    .about-story {
+      font-size: 1.05rem;
+      color: #4a4a5a;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-highlights {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .about-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.97rem;
+      color: #333;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-highlights li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── SERVICES ─────────────────────────────────────────────── */
+    #services {
+      background: var(--dark);
+      padding: 7rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header .section-label { margin-bottom: 1rem; }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-title .line-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.8rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(200,146,42,0.1);
+    }
+
+    .service-icon-wrap {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(200,146,42,0.15), rgba(200,146,42,0.05));
+      border: 1px solid rgba(200,146,42,0.2);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .service-arrow {
+      display: inline-block;
+      margin-top: 1.2rem;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ─── PROCESS ──────────────────────────────────────────────── */
+    #process {
+      background: var(--off-white);
+      color: var(--text-dark);
+      padding: 7rem 0;
+    }
+
+    #process .section-header { text-align: center; }
+    #process .section-label {
+      color: var(--gold);
+      background: rgba(200,146,42,0.1);
+      border-color: rgba(200,146,42,0.3);
+    }
+    #process .section-title { color: var(--text-dark); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+      margin-top: 3.5rem;
+    }
+
+    /* connector line */
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      top: 3rem;
+      right: 12.5%;
+      left: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(200,146,42,0.2) 100%);
+      z-index: 0;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num-circle {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--dark);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      position: relative;
+    }
+
+    .step-num-circle::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: rgba(200,146,42,0.08);
+    }
+
+    .process-step h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    /* ─── TESTIMONIALS ─────────────────────────────────────────── */
+    #testimonials {
+      background: var(--dark);
+      padding: 7rem 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .testimonial-card:hover { border-color: var(--gold); }
+
+    .t-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+
+    .t-quote {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.8);
+      font-style: italic;
+      flex: 1;
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: auto;
+    }
+
+    .t-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #2a2a4a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 2px solid rgba(200,146,42,0.3);
+    }
+
+    .t-name { font-weight: 800; font-size: 0.95rem; }
+    .t-role { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+
+    /* featured testimonial */
+    .testimonial-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #1a1a30, #16162a);
+      border-color: var(--gold);
+    }
+
+    .testimonial-card.featured .t-quote {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ─── FAQ ──────────────────────────────────────────────────── */
+    #faq {
+      background: var(--off-white);
+      color: var(--text-dark);
+      padding: 7rem 0;
+    }
+
+    #faq .section-title { color: var(--text-dark); }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 3rem auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .faq-item:first-child { border-top: 1px solid rgba(0,0,0,0.1); }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: right;
+      font-family: 'Heebo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      padding: 1.4rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover { color: var(--gold); }
+
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-answer { max-height: 400px; }
+
+    .faq-answer-inner {
+      font-size: 0.97rem;
+      color: #555;
+      line-height: 1.8;
+      padding-bottom: 1.4rem;
+    }
+
+    /* ─── FINAL CTA ────────────────────────────────────────────── */
+    #cta {
+      background: var(--dark);
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(200,146,42,0.12), transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-headline {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .btn-large {
+      font-size: 1.15rem;
+      padding: 1.1rem 2.5rem;
+    }
+
+    .cta-note {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: #080810;
+      border-top: 1px solid var(--dark-border);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo-text {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .footer-logo-text span { color: var(--gold-light); }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.3rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .footer-links a:hover {
+      background: rgba(200,146,42,0.15);
+      border-color: var(--gold);
+    }
+
+    /* ─── SCROLL ANIMATIONS ────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo-side { display: none; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .solution-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonial-card.featured { grid-column: 1; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid  { grid-template-columns: 1fr; }
+      .hero-cta-group { flex-direction: column; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">ספארק <span>AI</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">שירותים</a></li>
+      <li><a href="#process">תהליך</a></li>
+      <li><a href="#about">עלי</a></li>
+      <li><a href="#testimonials">המלצות</a></li>
+      <li><a href="#faq">שאלות</a></li>
+      <li><a href="#cta" class="nav-cta">בואו נדבר ←</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- TEXT (right in RTL) -->
+      <div class="hero-text">
+        <div class="hero-badge">מובילים בבינה מלאכותית עסקית בישראל</div>
+
+        <h1 class="hero-headline">
+          מובילים בפתרונות
+          <span class="line-gold">AI לעסקים</span>
+          בישראל
+        </h1>
+
+        <p class="hero-sub">
+          אנחנו לא בונים "תוכנות". אנחנו בונים מערכות חכמות שמחליפות שעות עבודה ידנית,
+          מגדילות הכנסה ומאפשרות לבעל העסק לנשום.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#cta" class="btn-primary btn-large">
+            אני רוצה מערכת כזו ←
+          </a>
+          <a href="#services" class="btn-secondary btn-large">
+            איך זה עובד?
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <div class="hero-social-proof">
+          <div class="face-stack">
+            <div class="face-placeholder">👨‍💼</div>
+            <div class="face-placeholder">👩‍💼</div>
+            <div class="face-placeholder">🧑‍💼</div>
+            <div class="face-placeholder">👨‍💻</div>
+            <div class="face-placeholder">👩‍💻</div>
+          </div>
+          <div>
+            <div class="stars-row">★★★★★</div>
+            <div class="social-text">
+              <strong>+40 עסקים</strong> כבר משתמשים במערכות שלנו
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISUAL (left in RTL) -->
+      <div class="hero-visual">
+        <!-- Geometric shapes -->
+        <div class="geo-shape s1"></div>
+        <div class="geo-shape s2"></div>
+        <div class="geo-diamond"></div>
+        <div class="geo-dot d1"></div>
+        <div class="geo-dot d2"></div>
+        <div class="geo-dot d3"></div>
+
+        <!-- Ben photo -->
+        <div class="ben-photo-wrap">
+          <img
+            src="ben-photo.jpg"
+            alt="בן גביזון — מומחה AI ואוטומציה"
+            onerror="this.parentElement.innerHTML='<div class=\'ben-photo-placeholder\'><svg viewBox=\'0 0 80 80\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><circle cx=\'40\' cy=\'28\' r=\'16\' fill=\'rgba(200,146,42,0.3)\'/><path d=\'M8 72c0-17.7 14.3-32 32-32s32 14.3 32 32\' fill=\'rgba(200,146,42,0.2)\'/></svg><span>בן גביזון</span></div>'"
+          />
+          <div class="photo-accent">
+            🤖 AI Automation Expert
+            <span>No-Code · Make.com · Claude AI</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">עסקים שכבר שינו את המשחק</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-1">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">שעות עבודה ידנית שנחסכו</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-2">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">אוטומציות שנבנו ופועלות</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-3">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">המערכות שלנו לעולם לא ישנות</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAIN POINTS
+════════════════════════════════════════════════════════════════ -->
+<section id="pain">
+  <div class="container">
+    <div class="section-label">זה מוכר לך?</div>
+    <h2 class="pain-headline">
+      אם אתה מרגיש אחד מהדברים האלה —<br />
+      <span style="color:var(--red-pain)">אנחנו בדיוק בשבילך:</span>
+    </h2>
+
+    <div class="pain-grid">
+
+      <div class="pain-card fade-in">
+        <div class="pain-tag">❌ בעיה #1</div>
+        <div class="pain-icon">🔥</div>
+        <h3>שורף שעות על תהליכים ידניים</h3>
+        <p>
+          כל יום אתה שוב בודק אימיילים, מעתיק נתונים, שולח תזכורות ידנית.
+          עבודה שמחשב יכול לעשות בשנייה — אתה עושה בשעה.
+        </p>
+      </div>
+
+      <div class="pain-card fade-in fade-in-delay-1">
+        <div class="pain-tag">❌ בעיה #2</div>
+        <div class="pain-icon">💸</div>
+        <h3>לידים נופלים בין הכסאות</h3>
+        <p>
+          לקוחות פוטנציאליים פנו, אבל לא עקבת בזמן. אין מערכת, אין תזכורות,
+          אין מעקב. כסף שנשפך לאשפה כל יום.
+        </p>
+      </div>
+
+      <div class="pain-card fade-in fade-in-delay-2">
+        <div class="pain-tag">❌ בעיה #3</div>
+        <div class="pain-icon">🌫️</div>
+        <h3>אין לך מושג מה קורה בעסק בזמן אמת</h3>
+        <p>
+          כמה לידים הגיעו השבוע? כמה עסקאות בצינור? מה המצב של הצוות?
+          אתה מנחש במקום לדעת.
+        </p>
+      </div>
+
+      <div class="pain-card fade-in fade-in-delay-1">
+        <div class="pain-tag">❌ בעיה #4</div>
+        <div class="pain-icon">😴</div>
+        <h3>העסק עובד רק כשאתה עובד</h3>
+        <p>
+          אין לך מערכת שרצה בלעדיך. כל מה שקורה — קורה כי אתה שם.
+          לא תוכל לצמוח ככה.
+        </p>
+      </div>
+
+      <div class="pain-card fade-in fade-in-delay-2">
+        <div class="pain-tag">❌ בעיה #5</div>
+        <div class="pain-icon">🔌</div>
+        <h3>הכלים שלך לא מדברים אחד עם השני</h3>
+        <p>
+          WhatsApp כאן, Gmail שם, CRM אחד כאן ואחד שם. כפל עבודה,
+          מידע שאובד, שגיאות אנושיות כל יום.
+        </p>
+      </div>
+
+      <div class="pain-card fade-in fade-in-delay-3">
+        <div class="pain-tag">❌ בעיה #6</div>
+        <div class="pain-icon">📉</div>
+        <h3>שמעת על AI אבל לא יודע מאיפה להתחיל</h3>
+        <p>
+          כולם מדברים על AI, אבל אתה לא יודע איך לקחת את זה ולהטמיע
+          בעסק שלך בצורה שבאמת תייצר תוצאות.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SOLUTION
+════════════════════════════════════════════════════════════════ -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label">הפתרון שלנו</div>
+    <h2 class="solution-headline">אנחנו פותרים את זה כך:</h2>
+    <p class="solution-sub">מערכות חכמות, בנויות סביב העסק שלך — לא תבניות גנריות</p>
+
+    <div class="solution-grid">
+
+      <div class="solution-card fade-in">
+        <div class="solution-num">01</div>
+        <div class="solution-body">
+          <h3>אוטומציה שעובדת בשבילך 24/7</h3>
+          <p>
+            מ-WhatsApp ועד Gmail, מ-CRM ועד גוגל שיטס — כל הכלים שלך
+            מחוברים ועובדים ביחד. תהליכים שלוקחים לך שעות — קורים לבד.
+          </p>
+        </div>
+      </div>
+
+      <div class="solution-card fade-in fade-in-delay-1">
+        <div class="solution-num">02</div>
+        <div class="solution-body">
+          <h3>CRM חכם שלא מאבד לך לקוח</h3>
+          <p>
+            מערכת ניהול לקוחות מותאמת אישית — עם תזכורות אוטומטיות,
+            מעקב עסקאות, ופייפליין שאתה שולט בו בזמן אמת.
+          </p>
+        </div>
+      </div>
+
+      <div class="solution-card fade-in fade-in-delay-2">
+        <div class="solution-num">03</div>
+        <div class="solution-body">
+          <h3>סוכני AI שעונים במקומך</h3>
+          <p>
+            בוט חכם שעונה על שאלות לקוחות, מסנן לידים, מקדם עסקאות
+            ומנהל תיאום פגישות — בלי שתגע בזה.
+          </p>
+        </div>
+      </div>
+
+      <div class="solution-card fade-in fade-in-delay-3">
+        <div class="solution-num">04</div>
+        <div class="solution-body">
+          <h3>דשבורד ניהולי שנותן לך שקט</h3>
+          <p>
+            מצב כל העסק שלך — לידים, מכירות, ביצועי צוות — בתצוגה אחת
+            ברורה. מכל מקום, בכל זמן.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     WHO I AM
+════════════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Photo side (left in RTL layout) -->
+      <div class="about-photo-side fade-in">
+        <div class="about-photo-frame">
+          <img
+            src="ben-photo.jpg"
+            alt="בן גביזון"
+            onerror="this.outerHTML='<div class=\'about-photo-fallback\'>👨‍💻</div>'"
+          />
+          <div class="about-badge-card">
+            <div class="badge-icon">⚡</div>
+            <div>
+              <strong>בן גביזון</strong>
+              <span>מומחה AI ואוטומציה</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="about-text-side fade-in fade-in-delay-1">
+        <div class="section-label">קצת עלי</div>
+        <h2 class="about-headline">
+          בן גביזון,<br />
+          <span>מומחה AI ואוטומציה</span>
+        </h2>
+
+        <p class="about-story">
+          אני לא מפתח תוכנה קלאסי. אני יזם ישראלי שמתמחה בבניית מערכות עסקיות חכמות
+          שמשנות את האופן שבו עסקים פועלים.
+        </p>
+
+        <p class="about-story">
+          התחלתי כשהבנתי שרוב הכלים הקיימים לא עונים על הצרכים האמיתיים של עסקים
+          קטנים ובינוניים בישראל. אז התחלתי לבנות אותם בעצמי.
+        </p>
+
+        <p class="about-story">
+          היום, עם מעל 7,000 עוקבים ועשרות לקוחות שכבר עובדים עם המערכות שלי,
+          אני יודע שזה עובד — כי ראיתי את זה קורה שוב ושוב.
+        </p>
+
+        <ul class="about-highlights">
+          <li>בניתי CRM מלא לסוכנות ביטוח "קדמי" שחסך להם שעות עבודה ביום</li>
+          <li>מומחה ב-Make.com, Claude AI, GPT-4, ו-n8n</li>
+          <li>7,000+ עוקבים באינסטגרם בתחום ה-AI ואוטומציה</li>
+          <li>כל מערכת שאני בונה — בנויה בדיוק סביב העסק שלך</li>
+        </ul>
+
+        <a href="#cta" class="btn-primary">
+          בוא נדבר על העסק שלך ←
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">מה אנחנו בונים</div>
+      <h2 class="section-title">
+        שירותים שמייצרים<br />
+        <span class="line-gold">תוצאות מדידות</span>
+      </h2>
+      <p class="section-desc">כל מערכת בנויה ממש סביב העסק שלך — לא תבנית</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-icon-wrap">🏢</div>
+        <h3>CRM מותאם אישית</h3>
+        <p>
+          מערכת ניהול לקוחות שבנויה בדיוק סביב הפלואו שלך — פייפליין,
+          תזכורות, WhatsApp, חוזים, הכל בפלטפורמה אחת.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-icon-wrap">⚙️</div>
+        <h3>אוטומציות Make.com</h3>
+        <p>
+          חיבור כל הכלים שלך — WhatsApp, Gmail, Google Calendar, CRM —
+          ובניית תהליכים שרצים לבד ללא מגע יד אדם.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-icon-wrap">🤖</div>
+        <h3>סוכני AI חכמים</h3>
+        <p>
+          בוטים מבוססי Claude ו-GPT-4 שעונים על שאלות לקוחות, מסנן לידים,
+          ומקדמים עסקאות — כמו עובד שלא ישן לעולם.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-icon-wrap">💬</div>
+        <h3>בוטים לוואטסאפ</h3>
+        <p>
+          תזמון פגישות, שליחת מסמכים, מעקב תשלומים, עדכוני סטטוס —
+          הכל אוטומטי דרך WhatsApp, הכלי שלקוחות כבר אוהבים.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-icon-wrap">📊</div>
+        <h3>דשבורדים ו-BI בזמן אמת</h3>
+        <p>
+          ממשק ניהולי שמציג את כל מה שקורה בעסק שלך — מכירות,
+          לידים, ביצועי צוות — בכל מכשיר, בכל זמן.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-icon-wrap">🔗</div>
+        <h3>אינטגרציות מלאות</h3>
+        <p>
+          חיבור כל הכלים שכבר יש לך — ביטול כפל עבודה, סנכרון נתונים
+          אוטומטי, ויצירת תהליך עסקי אחד חלק מהתחלה ועד הסוף.
+        </p>
+        <span class="service-arrow">פרטים נוספים ←</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════════════════════════ -->
+<section id="process">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">איך זה עובד</div>
+      <h2 class="section-title" style="color: var(--text-dark)">
+        4 שלבים פשוטים
+        <span style="color: var(--gold)"> לעסק שרץ לבד</span>
+      </h2>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-step fade-in">
+        <div class="step-num-circle">1</div>
+        <h3>גילוי ומיפוי</h3>
+        <p>
+          שיחת עומק על העסק שלך — תהליכים, כאבים, מטרות.
+          אנחנו מבינים לפני שאנחנו בונים.
+        </p>
+      </div>
+
+      <div class="process-step fade-in fade-in-delay-1">
+        <div class="step-num-circle">2</div>
+        <h3>תכנון ואסטרטגיה</h3>
+        <p>
+          בונים תוכנית פעולה מפורטת — מה בונים, איך, ומה
+          התוצאות הצפויות. שקיפות מלאה.
+        </p>
+      </div>
+
+      <div class="process-step fade-in fade-in-delay-2">
+        <div class="step-num-circle">3</div>
+        <h3>בנייה והטמעה</h3>
+        <p>
+          בונים את המערכת ומטמיעים אותה בעסק שלך.
+          לא יוצאים עד שהכל עובד מושלם.
+        </p>
+      </div>
+
+      <div class="process-step fade-in fade-in-delay-3">
+        <div class="step-num-circle">4</div>
+        <h3>השקה ותמיכה</h3>
+        <p>
+          מפעילים, מלמדים אותך ואת הצוות, ונשארים זמינים
+          לתמיכה שוטפת לאחר ההשקה.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">לקוחות מרוצים</div>
+      <h2 class="section-title">
+        הם כבר<span class="line-gold"> עברו לצד השני</span>
+      </h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <!-- Featured testimonial -->
+      <div class="testimonial-card featured fade-in">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">
+          "בן בנה לנו מערכת CRM מלאה עם אוטומציות WhatsApp, מעקב לידים ולוח בקרה בזמן אמת.
+          היה לנו חוסר סדר מוחלט — עכשיו אנחנו יודעים בדיוק מה קורה עם כל לקוח בכל רגע.
+          חסכנו לפחות 3 שעות עבודה ביום. ממליץ בחום."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar">🏢</div>
+          <div>
+            <div class="t-name">ישראל כהן</div>
+            <div class="t-role">מנכ"ל, קדמי ביטוח</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">
+          "האוטומציה שבנה לנו בן פשוט שינתה את החיים.
+          לידים שמגיעים מפייסבוק מגיעים ישר ל-CRM ונשלחת תשובה אוטומטית תוך שנייה. אפס עבודה ידנית."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar">💼</div>
+          <div>
+            <div class="t-name">שרה לוי</div>
+            <div class="t-role">בעלת קליניקה, תל אביב</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">
+          "לא האמנתי שזה אפשרי בלי לגייס מפתחים יקרים.
+          בן הכין לנו מערכת שלמה תוך שבועיים, ועכשיו כל הצוות עובד ממנה."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar">🔑</div>
+          <div>
+            <div class="t-name">דוד מזרחי</div>
+            <div class="t-role">מנהל, משרד נדל"ן</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">
+          "הבוט שבן בנה לנו עונה על 80% מהשאלות של לקוחות לבד.
+          הצוות שלנו יכול להתמקד במה שחשוב."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar">🛒</div>
+          <div>
+            <div class="t-name">מיכל אברהם</div>
+            <div class="t-role">מנכ"לית, חברת אי-קומרס</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">
+          "מהשיחה הראשונה הרגשתי שבן מבין אותי. הוא לא מכר לי — הוא פתר לי בעיה.
+          ההשקעה חזרה תוך חודש."
+        </p>
+        <div class="t-author">
+          <div class="t-avatar">⚖️</div>
+          <div>
+            <div class="t-name">אייל שרון</div>
+            <div class="t-role">עורך דין, משרד בוטיק</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="color:var(--gold); background:rgba(200,146,42,0.1); border-color:rgba(200,146,42,0.3)">שאלות נפוצות</div>
+      <h2 class="section-title" style="color: var(--text-dark)">
+        יש לך שאלות?
+        <span style="color:var(--gold)"> יש לנו תשובות</span>
+      </h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>כמה זמן לוקח לבנות מערכת?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            תלוי בגודל ומורכבות המערכת. אוטומציות בסיסיות — 3-7 ימים.
+            CRM מלא עם אינטגרציות — 2-4 שבועות. בכל מקרה, תקבל אבני דרך
+            ברורות ועדכונים שוטפים לאורך כל התהליך.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>האם אני צריך ידע טכני?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            בכלל לא. אנחנו בונים, אנחנו מלמדים, ואנחנו תומכים.
+            רוב הלקוחות שלנו לא יודעים כלום על קוד או מערכות — ובסוף הם
+            מנהלים את המערכת בקלות מהנייד שלהם.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>מה אם לא אהיה מרוצה?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            לפני שאנחנו מתחילים — יש שיחת ייעוץ חינמית שבה מגדירים יחד
+            בדיוק מה בונים ומה התוצאה הצפויה. אנחנו לא יוצאים מפרויקט
+            עד שאתה מרוצה מהתוצאה.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>כמה זה עולה?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            כל פרויקט מתומחר בנפרד לפי הצרכים הספציפיים שלך.
+            הטווח נע בין כמה אלפי שקלים לפרויקטים קטנים ועד עשרות אלפים
+            למערכות מורכבות. השיחה הראשונה חינמית — ואז נדע לתת לך מחיר מדויק.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>האם המערכות שלכם עובדות עם הכלים שאני כבר משתמש?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            כן. אנחנו מתחברים ל-WhatsApp, Gmail, Google Workspace, Monday.com,
+            Airtable, Notion ועוד מאות כלים נוספים. ברוב המקרים לא צריך
+            להחליף כלום — רק לחבר ולאחד.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>מה אחרי ההשקה — יש תמיכה?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            בהחלט. כל פרויקט כולל תקופת תמיכה לאחר ההשקה. ויש אפשרות
+            לחבילות תחזוקה ופיתוח שוטף אם אתה רוצה שנמשיך לצמוח יחד.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-label" style="margin-bottom:1.5rem">מוכן לשנות את העסק שלך?</div>
+      <h2 class="cta-headline">
+        תן לנו 30 דקות —<br />
+        <span class="gold">נראה לך מה אפשר לשנות</span>
+      </h2>
+      <p class="cta-sub">
+        שיחת ייעוץ חינמית, ללא מחויבות. נמפה ביחד את הכאבים הכי גדולים
+        ונגיד לך בדיוק מה אפשר לאוטמט ואיך.
+      </p>
+
+      <div class="cta-group">
+        <a href="https://wa.me/972XXXXXXXXX" class="btn-primary btn-large" target="_blank">
+          💬 שליחת הודעה בוואטסאפ
+        </a>
+        <a href="mailto:ben@sparkaiautomation.co.il" class="btn-secondary btn-large">
+          ✉️ שלח אימייל
+        </a>
+      </div>
+
+      <p class="cta-note">⏱ זמן תגובה ממוצע: פחות מ-2 שעות · ללא מחויבות · שיחה ראשונה חינמית</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-text">ספארק <span>AI</span></div>
+        <div class="footer-copy">© 2025 ספארק AI · כל הזכויות שמורות · בן גביזון</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/" target="_blank" title="אינסטגרם">📸</a>
+        <a href="https://www.linkedin.com/" target="_blank" title="לינקדאין">💼</a>
+        <a href="https://wa.me/972XXXXXXXXX" target="_blank" title="וואטסאפ">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════════ -->
+<script>
+  // ── Scroll fade-in ───────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Navbar scroll effect ─────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(15,15,26,0.97)';
+    } else {
+      nav.style.background = 'rgba(15,15,26,0.85)';
+    }
+  });
+
+  // ── FAQ accordion ────────────────────────────────────────────
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
